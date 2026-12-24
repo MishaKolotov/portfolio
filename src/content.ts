@@ -18,8 +18,10 @@ export const site = {
   description: `Senior full-stack AI engineer in Warsaw, remote, open to work. Node.js and Postgres backends, LLM evals and guardrails. Worked with OpenAI's AI Lab.`,
   open: ['Open to a new role,', 'can start right away'],
   headline: ['I build AI products', 'from database to UI.', 'And I test the models.'],
-  lead: 'Ten years of web development, the last two with AI. I design the tables, build the API and the job queue, put checks around the model and then the UI on top. My own AI job-search bot has been in production since June 2026.',
+  lead: 'Ten years of web development, the last two with AI. I design the database, build the API and the UI, and keep the model in check. My own AI tool has been in production since June 2026.',
   terms: 'Warsaw (CET), remote. Authorised to work in Poland, B2B through my own Polish sole proprietorship (JDG), no sponsorship needed. English: full professional.',
+  /** The face cut out of the photo below at its own size: 14 KB for the first screen instead of 104. */
+  face: '/mikhail-kolatau-face.webp',
   photo: '/mikhail-kolatau.webp',
   photoAlt: 'Mikhail Kolatau on a balcony at sunset, holding a small black and white dog',
   photoNote: `that's me and my dog`,
@@ -49,7 +51,7 @@ export const nav: Link[] = [
 export const facts: Fact[] = [
   {
     title: 'My own AI product',
-    text: 'GigaWork finds jobs for me. I built all of it: 18 sources, the job queue in Postgres, the model calls with their checks and the Telegram chat I read it in.',
+    text: 'GigaWork reads job postings for me. I built all of it: 18 sources, the queue in Postgres, the model calls with their checks and the Telegram chat I read it in.',
     href: '#gigawork',
     lights: 'gigawork',
   },
@@ -208,7 +210,7 @@ export const gigawork = {
   from: '2026-06',
   state: 'in production since June 2026',
   name: out('GigaWork', 'https://github.com/MishaKolotov/llm-job-triage'),
-  say: 'A Telegram bot that finds jobs for me. I built the whole chain, from the tables in Postgres to the card I read in the chat. The live version is private, its scoring core is public.',
+  say: 'A Telegram bot that reads job postings and shows me the good ones. I built the whole chain, from the Postgres schema to the card I read in the chat. The live version is private, its scoring core is public.',
   text: 'One thing I caught by measuring. The bot was paying a model to score postings far from my work, nurses and lawyers among them. I added a free check on the job title that runs before any paid call.',
   waste: {
     part: 1365,

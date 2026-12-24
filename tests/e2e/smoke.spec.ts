@@ -12,3 +12,12 @@ test('home responds, says who I am and what I do', async ({ page }) => {
   await page.waitForLoadState('load');
   expect(errors).toEqual([]);
 });
+
+test('my face is on the first screen', async ({ page }) => {
+  await page.goto('/');
+  const face = page.locator('.hero img');
+  await expect(face).toHaveAttribute('src', site.face);
+  await expect(face).toHaveAttribute('alt', new RegExp(site.name));
+  await expect(face).toBeInViewport({ ratio: 1 });
+  expect(await face.evaluate((e: HTMLImageElement) => e.decode().then(() => e.naturalWidth))).toBeGreaterThan(200);
+});

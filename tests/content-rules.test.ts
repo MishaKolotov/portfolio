@@ -44,6 +44,9 @@ describe('what the page says about me', () => {
       expect(text).toContain('no sponsorship needed');
     }
   });
+  it('the lead is about building things, not about a bot that is still looking for a job', () => {
+    expect(site.lead).not.toMatch(/job.search|finds? jobs/i);
+  });
   it('nothing private: no banned words, no phone number', () => {
     expect(findBanned(JSON.stringify(content))).toBe(false);
     for (const s of all) expect(hasPhoneShape(s), s).toBe(false);

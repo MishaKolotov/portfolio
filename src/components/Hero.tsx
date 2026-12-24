@@ -16,15 +16,23 @@ export function Hero() {
         </span>
       </p>
       <div className="hero-copy">
-        <p className="open flow">
-          <i />
-          {site.open.join(' ')}
-        </p>
-        {/* The heading says who this is. The line under it is the big one, but it is a slogan. */}
-        <h1 className="who">
-          <span>{site.name}, </span>
-          {site.role}
-        </h1>
+        <div className="by">
+          <img className="face" src={site.face} width={277} height={332} alt={`${site.name}, portrait`} />
+          <div>
+            {/* The heading says who this is. The line under it is the big one, but it is a slogan. */}
+            <h1 className="who">
+              <span>
+                {site.name}
+                <i className="vh">, </i>
+              </span>
+              {site.role}
+            </h1>
+            <p className="open flow">
+              <i />
+              {site.open.join(' ')}
+            </p>
+          </div>
+        </div>
         <p className="headline">
           <span>{site.headline[0]}</span> <span>{site.headline[1]}</span> <span className="two">{site.headline[2]}</span>
         </p>
