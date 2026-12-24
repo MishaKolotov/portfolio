@@ -3,6 +3,9 @@ import { SITE_URL } from './site-url';
 
 const id = (name: string): string => `${SITE_URL}/#${name}`;
 
+/** schema.org wants a moment here, not a bare day: Google warns without a time and a zone. */
+const moment = (day: string): string => `${day}T00:00:00Z`;
+
 /** What search engines and language models read about me: the site, this page, the person and my projects as one graph. */
 export function siteJsonLd(): object {
   const person = {
@@ -49,8 +52,8 @@ export function siteJsonLd(): object {
         name: site.title,
         description: site.description,
         inLanguage: 'en',
-        dateCreated: '2026-11-16',
-        dateModified: UPDATED,
+        dateCreated: moment('2026-11-16'),
+        dateModified: moment(UPDATED),
         isPartOf: { '@id': id('website') },
         mainEntity: person,
       },

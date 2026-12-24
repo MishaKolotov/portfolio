@@ -6,7 +6,9 @@ import { formatSpan } from './months';
 import { SITE_URL } from './site-url';
 
 const list = (items: readonly string[] = []): string[] => items.map((t) => `- ${t}`);
-const address = (l: Link): string => `- ${l.label}: ${l.href}`;
+/** A bare address is not a link to a crawler, so every one is written the markdown way. */
+const md = (label: string, href: string): string => `[${label}](${href})`;
+const link = (l: Link): string => md(l.label, l.href);
 
 function role(r: Role): string[] {
   const org = typeof r.org === 'string' ? r.org : r.org.label;
@@ -29,7 +31,7 @@ export function buildLlmsTxt(): string {
     '',
     `> ${site.description}`,
     '',
-    `The same words as on ${SITE_URL}, as plain text. Last changed on ${UPDATED}.`,
+    `The same words as on ${md(new URL(SITE_URL).host, SITE_URL)}, as plain text. Last changed on ${UPDATED}.`,
     '',
     `${site.role}. ${site.place}.`,
     '',
@@ -44,10 +46,10 @@ export function buildLlmsTxt(): string {
     '',
     '## Contact',
     '',
-    `- Book a call: ${links.call.href}`,
+    `- ${md('Book a call', links.call.href)}`,
     `- E-mail: ${links.mail.label}`,
-    ...[links.linkedin, links.github, links.telegram].map(address),
-    `- CV: ${SITE_URL}${links.cv.href}`,
+    ...[links.linkedin, links.github, links.telegram].map((l) => `- ${link(l)}`),
+    `- ${md('CV', `${SITE_URL}${links.cv.href}`)}`,
     '',
     contact.text,
     '',
@@ -67,7 +69,7 @@ export function buildLlmsTxt(): string {
     `- ${gigawork.scorer.text}`,
     `- ${gigawork.plus.figure} ${gigawork.plus.text}.`,
     `Stack: ${gigawork.tags.join(', ')}`,
-    `${gigawork.go.label}: ${gigawork.go.href}`,
+    link(gigawork.go),
     '',
     ...projects.flatMap((p) => [
       `### ${p.name.label} · ${p.state}`,
@@ -76,12 +78,12 @@ export function buildLlmsTxt(): string {
       ...list(p.more),
       ...(p.note ? [p.note] : []),
       `Stack: ${p.tags.join(', ')}`,
-      `${p.go.label}: ${p.go.href}`,
+      link(p.go),
       '',
     ]),
     '### More projects',
     '',
-    ...smallProjects.map((p) => `- ${p.name} (${p.state}): ${p.text}${p.href ? ` ${p.href}` : ''}`),
+    ...smallProjects.map((p) => `- ${p.href ? md(p.name, p.href) : p.name} (${p.state}): ${p.text}`),
     '',
     '## Skills and stack',
     '',
@@ -95,7 +97,7 @@ export function buildLlmsTxt(): string {
     '',
     `## ${about.title}`,
     '',
-    ...about.story.map((t) => t.replace('{studio}', `${links.studio.label} (${links.studio.href})`)),
+    ...about.story.map((t) => t.replace('{studio}', link(links.studio))),
     '',
     ...about.cells.map((c) => `- ${c.term}: ${c.text}`),
     '',

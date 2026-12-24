@@ -48,7 +48,7 @@ describe('JSON-LD', () => {
   it('is a profile page of one person on one site', () => {
     expect(ld['@context']).toBe('https://schema.org');
     expect(one('WebSite')).toMatchObject({ name: site.name, url: SITE_URL });
-    expect(one('ProfilePage')).toMatchObject({ url: SITE_URL, dateModified: UPDATED });
+    expect(one('ProfilePage')).toMatchObject({ url: SITE_URL, dateModified: `${UPDATED}T00:00:00Z` });
     expect(person).toMatchObject({
       '@type': 'Person',
       name: site.name,
@@ -60,6 +60,10 @@ describe('JSON-LD', () => {
       sameAs: [links.linkedin.href, links.github.href, links.telegram.href],
     });
     expect(`${person.givenName} ${person.familyName}`).toBe(site.name);
+  });
+  it('gives every date a time and a zone, Google warns about a bare day', () => {
+    const page = one('ProfilePage');
+    for (const key of ['dateCreated', 'dateModified']) expect(page[key], key).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
   });
   it('lists my projects, each one made by me', () => {
     const works = ld['@graph'].filter((n) => n['@type'] === 'CreativeWork');
@@ -103,5 +107,11 @@ describe('llms.txt', () => {
     expect(t).toContain('five Claude Code skills');
     expect(t).toContain(site.headline[0]);
     expect(t).toContain(SITE_URL);
+  });
+  it('writes every address as a markdown link, a bare one is not a link to a crawler', () => {
+    const t = buildLlmsTxt();
+    const bare = [...t.matchAll(/https?:\/\/[^\s)]+/g)].filter((m) => t.slice(m.index - 2, m.index) !== '](');
+    expect(bare.map((m) => m[0])).toEqual([]);
+    for (const l of [links.call, links.linkedin, links.github, links.telegram, gigawork.go, ...projects.map((p) => p.go)]) expect(t).toContain(`](${l.href})`);
   });
 });

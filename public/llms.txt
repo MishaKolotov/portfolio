@@ -2,7 +2,7 @@
 
 > Senior full-stack AI engineer in Warsaw, remote, open to work. Node.js and Postgres backends, LLM evals and guardrails. Worked with OpenAI's AI Lab.
 
-The same words as on https://mikhailkolatau.eu, as plain text. Last changed on 2026-12-24.
+The same words as on [mikhailkolatau.eu](https://mikhailkolatau.eu), as plain text. Last changed on 2026-12-24.
 
 Senior Full-Stack AI Engineer. Mikhail Kolatau, Warsaw.
 
@@ -20,12 +20,12 @@ Warsaw (CET), remote. Authorised to work in Poland, B2B through my own Polish so
 
 ## Contact
 
-- Book a call: https://calendar.app.google/jp7854e7MJPsHjSCA
+- [Book a call](https://calendar.app.google/jp7854e7MJPsHjSCA)
 - E-mail: mishakolotov1@gmail.com
-- LinkedIn: https://linkedin.com/in/mikhail-kolatau
-- GitHub: https://github.com/MishaKolotov
-- Telegram: https://t.me/gigamike666
-- CV: https://mikhailkolatau.eu/Mikhail_Kolatau_CV.pdf
+- [LinkedIn](https://linkedin.com/in/mikhail-kolatau)
+- [GitHub](https://github.com/MishaKolotov)
+- [Telegram](https://t.me/gigamike666)
+- [CV](https://mikhailkolatau.eu/Mikhail_Kolatau_CV.pdf)
 
 I can start right away.
 
@@ -125,7 +125,7 @@ One thing I caught by measuring. The bot was paying a model to score postings fa
 - Good postings are the ones I applied to or the bot sent me. The scorer I shipped on 5 October passes 47 of them, the old one 35. Another model does the scoring now and my threshold is 20 points lower. It passes 50 of 60, and more weak ones get through too. I tuned on the same postings, so these numbers are a bit optimistic.
 - 153,884 postings collected by December 2026.
 Stack: Node.js, TypeScript, PostgreSQL (Neon), Drizzle, Next.js, Claude, Gemini, Zod, Vitest
-Scoring core on GitHub: https://github.com/MishaKolotov/llm-job-triage
+[Scoring core on GitHub](https://github.com/MishaKolotov/llm-job-triage)
 
 ### GigaMixer · live
 A mixing assistant for band recordings. You type what is wrong ("the vocal is buried") and a model turns it into a checked list of changes.
@@ -138,7 +138,7 @@ A mixing assistant for band recordings. You type what is wrong ("the vocal is bu
 - A test set of 150 labelled phrases with pass thresholds, including attempts to trick the model.
 The app is in Russian for now.
 Stack: Python, Node.js, PostgreSQL (Supabase), Next.js, Cloudflare R2, Claude API, tool calling
-Open the app: https://automix-delta.vercel.app
+[Open the app](https://automix-delta.vercel.app)
 
 ### big-s-studio · live
 The site of my recording studio. Artists leave comments right on the audio waveform, and I update the site from a Telegram bot.
@@ -147,7 +147,7 @@ The site of my recording studio. Artists leave comments right on the audio wavef
 - One sweep over the whole site found and fixed 62 bugs, a race in version numbers and duplicate posts from webhook retries among them.
 - 63 design tokens from one JSON source, generated as code for web, iOS, Android and Windows. The build fails if a key colour pair drops below WCAG AA contrast.
 Stack: Next.js 16, PostgreSQL (Neon), Drizzle, Vercel Workflow, Telegram bot, Web Audio API
-Open the site: https://gigamike666.com
+[Open the site](https://gigamike666.com)
 
 ### Split Brain · live
 A 3D browser game about distributed systems. The band split in two, and you hold the system together on a tour of twelve cities, one for each chapter of “Designing Data-Intensive Applications”.
@@ -155,7 +155,7 @@ A 3D browser game about distributed systems. The band split in two, and you hold
 - Over 3,000 tests, and a bot that plays the game in a real browser.
 I built it to study the book, so this is not production experience. The game is in Russian for now, the cover is in English.
 Stack: distributed systems, TypeScript, Three.js, Vitest, Playwright
-Play it: https://split-brain.vercel.app
+[Play it](https://split-brain.vercel.app)
 
 ### Bandcogs · in progress, no users yet
 Gets a raw band recording ready for mixing: cuts it into songs, names the tracks, repairs defects and explains every step with numbers. The Python engine works, I am building the web version now.
@@ -165,24 +165,24 @@ Gets a raw band recording ready for mixing: cuts it into songs, names the tracks
 - Every answer showed its sources. Code dropped a claim that had none, and when the search found nothing the model was not called at all.
 - The coach read plugin settings from screenshots: 530 of 530 EQ values right on 43 labelled ones, and none of 12 prompt injections got through. I tuned the prompt on the same screenshots, so take it as the best case.
 Stack: Python, NumPy, ffmpeg, FastAPI, RAG
-Open the preview: https://bandcogs.vercel.app
+[Open the preview](https://bandcogs.vercel.app)
 
 ### bandcamp-daily · runs inside my studio site
 Finds new music for me. Up to three times a day it picks one fresh Bandcamp release that fits my own collection.
 - A small audio model compares how releases sound, and that raised ranking quality (MRR, where 1 is perfect) from 0.118 to 0.200. Tuned and tested on the same data, so the number is optimistic.
 - The repo is the standalone version, 324 tests.
 Stack: Node.js 20, TypeScript, ONNX, embeddings
-Code on GitHub: https://github.com/MishaKolotov/bandcamp-daily
+[Code on GitHub](https://github.com/MishaKolotov/bandcamp-daily)
 
 ### More projects
 
-- agent-harness (public repo): Safety rules for coding agents. Every rule has a test that proves it blocks what it should. https://github.com/MishaKolotov/agent-harness
-- ctaio-jobfit (live demo): Matches a CV to 406 open roles. One model call reads the CV, plain code does the ranking. https://ctaio-jobfit.vercel.app
+- [agent-harness](https://github.com/MishaKolotov/agent-harness) (public repo): Safety rules for coding agents. Every rule has a test that proves it blocks what it should.
+- [ctaio-jobfit](https://ctaio-jobfit.vercel.app) (live demo): Matches a CV to 406 open roles. One model call reads the CV, plain code does the ranking.
 - quiz (private repo): My study tool. A model grades spoken answers about code. I labelled 40 answers and ran each one three times: it passed all 30 strong runs and none of the 60 weak runs.
-- under-big-black-sun (live): A photo zine in English and Polish. Payload CMS, Next.js 15, Postgres. https://under-the-big-black-sun.vercel.app
-- MixFeedback (public repo): Real-time comments on a track. NestJS, WebSocket and Angular 19. A study project. https://github.com/MishaKolotov/mixfeedback
+- [under-big-black-sun](https://under-the-big-black-sun.vercel.app) (live): A photo zine in English and Polish. Payload CMS, Next.js 15, Postgres.
+- [MixFeedback](https://github.com/MishaKolotov/mixfeedback) (public repo): Real-time comments on a track. NestJS, WebSocket and Angular 19. A study project.
 - tg-summary-bot (runs locally): Summarises long Telegram chats with Gemini, in parts and then as a whole. Python.
-- SpeakNow (public repo): Video recording in the browser that adapts quality to connection speed. Angular 21. https://github.com/MishaKolotov/bandwidth-check
+- [SpeakNow](https://github.com/MishaKolotov/bandwidth-check) (public repo): Video recording in the browser that adapts quality to connection speed. Angular 21.
 
 ## Skills and stack
 
@@ -205,7 +205,7 @@ ChatGPT in my daily work since 2022, Cursor at Lumigo, Claude Code now. Every bu
 ## About me
 
 I trained as a quantum electronics engineer in Minsk and have worked on the web since 2016. It was PHP and Angular first, then years of large Angular apps. Now I build the whole stack, the AI part included.
-After work I record, mix and master bands from Warsaw's DIY hardcore-punk scene at big-s-studio (https://gigamike666.com). I write my own audio analysis tools in Python, and GigaMixer and Bandcogs both come from that.
+After work I record, mix and master bands from Warsaw's DIY hardcore-punk scene at [big-s-studio](https://gigamike666.com). I write my own audio analysis tools in Python, and GigaMixer and Bandcogs both come from that.
 I check things with a number, also when the number is not great. There are a few of those on this page.
 
 - Based in: Warsaw, Poland (CET). I work remotely.
