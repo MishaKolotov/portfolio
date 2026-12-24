@@ -434,12 +434,34 @@ export const stack: SkillGroup[] = [
 
 export const agents = {
   title: 'How I work with AI agents',
-  text: 'ChatGPT in my daily work since 2022, Cursor at Lumigo, Claude Code now. Every bug fix starts with a failing test, every risky change with a written spec. The setup is public in agent-harness on GitHub, and I can show it on a call.',
-  rules: [
-    { title: 'Spec before risky changes', text: 'an edit to prompts, scoring rules or the database schema is blocked while there is no spec, or it still has a TODO in it' },
-    { title: 'Separate agents build, review and verify', text: 'the reviewer gets no tools for editing files, and the last agent tries to prove the fix wrong' },
-    { title: 'Automatic guards, each one tested', text: 'an agent that tries to finish with red tests is sent back, and every guard has a case it must allow and one it must block' },
-    { title: 'Lessons stay in the repo', text: 'what an agent finds out goes into a file, and a bug that got through becomes a test, a guard or a written rule' },
+  text: 'ChatGPT in my daily work since 2022, Cursor at Lumigo, Claude Code now. Every task goes the same path, and a script checks the path, not my memory. The hooks are public in agent-harness on GitHub, and I can show the rest on a call.',
+  flowTitle: 'The path of one task',
+  steps: [
+    { name: 'Blast radius', text: 'First question is what breaks if this goes wrong. A small fix takes the hotfix path, everything else goes the full way.' },
+    { name: 'Elicit', text: 'The agent asks me questions until the task is clear. My answers go into the spec.' },
+    { name: 'Refine', text: 'The spec is checked against a Definition of Ready. A contradiction or a requirement nobody can test comes back to me.' },
+    { name: 'Plan', text: 'The work is cut into small tasks. Each task names its files, the facts it relies on and the command that checks it.' },
+    { name: 'Implement', text: 'One agent per task. Tasks that run at the same time never write the same files, and a bug fix starts with a failing test.' },
+    { name: 'Verify', text: 'A different agent checks the result by running it, not by reading it. One more tries to prove the fix wrong.' },
+    { name: 'Gate and archive', text: 'Tests are green, the knowledge base is updated, one commit per task. The commit hash stays in the plan as evidence.' },
+  ],
+  loops: [
+    { n: '2', unit: 'rounds for a hotfix', text: 'If it still fails, it goes into the plan like any other task.' },
+    { n: '5', unit: 'rounds of verify', text: 'If the task still fails, the spec was wrong, so it goes back to Refine.' },
+  ],
+  storesTitle: 'What the agents read and write',
+  storesNote: 'Numbers from my own projects.',
+  stores: [
+    { name: 'Knowledge base', n: '271', unit: 'entries in Open Knowledge Format', text: 'Markdown files kept with the okf plugin for Claude Code, in GigaWork. 28 platform pitfalls, one fact per file, and a catalogue of 243 research notes. Each entry points to its source, and when the source changes the entry is marked stale.' },
+    { name: 'Spec', n: '126', unit: 'specs in GigaWork', text: 'Decisions live here. A change to behaviour starts with a spec, and if the code and the spec disagree, the task is not done.' },
+    { name: 'Plan', n: '18', unit: 'tasks, 18 commits in Bandcogs', text: 'A YAML file with the tasks of one feature, their links to the spec and the facts, and a commit hash for each finished one.' },
+  ],
+  guardsTitle: 'Guards that do not depend on me',
+  guards: [
+    { title: 'No spec, no edit', text: 'a hook blocks changes to prompts, scoring rules and the database schema while the spec is missing or has a TODO in it' },
+    { title: 'Red tests stop the turn', text: 'an agent that tries to finish with failing tests is sent back' },
+    { title: 'The reviewer cannot edit', text: 'build, review and verify are separate agents, and the reviewer gets no tools for editing files' },
+    { title: 'Every guard is tested', text: '38 cases run against the real hooks, for each guard one it must allow and one it must block' },
   ],
 };
 

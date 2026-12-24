@@ -195,12 +195,27 @@ Stack: Node.js 20, TypeScript, ONNX, embeddings
 
 ## How I work with AI agents
 
-ChatGPT in my daily work since 2022, Cursor at Lumigo, Claude Code now. Every bug fix starts with a failing test, every risky change with a written spec. The setup is public in agent-harness on GitHub, and I can show it on a call.
+ChatGPT in my daily work since 2022, Cursor at Lumigo, Claude Code now. Every task goes the same path, and a script checks the path, not my memory. The hooks are public in agent-harness on GitHub, and I can show the rest on a call.
 
-- Spec before risky changes: an edit to prompts, scoring rules or the database schema is blocked while there is no spec, or it still has a TODO in it
-- Separate agents build, review and verify: the reviewer gets no tools for editing files, and the last agent tries to prove the fix wrong
-- Automatic guards, each one tested: an agent that tries to finish with red tests is sent back, and every guard has a case it must allow and one it must block
-- Lessons stay in the repo: what an agent finds out goes into a file, and a bug that got through becomes a test, a guard or a written rule
+1. Blast radius: First question is what breaks if this goes wrong. A small fix takes the hotfix path, everything else goes the full way.
+2. Elicit: The agent asks me questions until the task is clear. My answers go into the spec.
+3. Refine: The spec is checked against a Definition of Ready. A contradiction or a requirement nobody can test comes back to me.
+4. Plan: The work is cut into small tasks. Each task names its files, the facts it relies on and the command that checks it.
+5. Implement: One agent per task. Tasks that run at the same time never write the same files, and a bug fix starts with a failing test.
+6. Verify: A different agent checks the result by running it, not by reading it. One more tries to prove the fix wrong.
+7. Gate and archive: Tests are green, the knowledge base is updated, one commit per task. The commit hash stays in the plan as evidence.
+
+- 2 rounds for a hotfix. If it still fails, it goes into the plan like any other task.
+- 5 rounds of verify. If the task still fails, the spec was wrong, so it goes back to Refine.
+
+- Knowledge base (271 entries in Open Knowledge Format): Markdown files kept with the okf plugin for Claude Code, in GigaWork. 28 platform pitfalls, one fact per file, and a catalogue of 243 research notes. Each entry points to its source, and when the source changes the entry is marked stale.
+- Spec (126 specs in GigaWork): Decisions live here. A change to behaviour starts with a spec, and if the code and the spec disagree, the task is not done.
+- Plan (18 tasks, 18 commits in Bandcogs): A YAML file with the tasks of one feature, their links to the spec and the facts, and a commit hash for each finished one.
+
+- No spec, no edit: a hook blocks changes to prompts, scoring rules and the database schema while the spec is missing or has a TODO in it
+- Red tests stop the turn: an agent that tries to finish with failing tests is sent back
+- The reviewer cannot edit: build, review and verify are separate agents, and the reviewer gets no tools for editing files
+- Every guard is tested: 38 cases run against the real hooks, for each guard one it must allow and one it must block
 
 ## About me
 
