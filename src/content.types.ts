@@ -1,40 +1,79 @@
-// Inline emphasis: a run wrapped in **double asterisks** inside any bullet/story string is bold (<b> in the mock).
-export type Link = { label: string; href: string; external?: boolean };
-export type Fact = { label: string; text: string };
-export type Role = {
-  id?: string;
-  org: Link | string;
-  /** Second organisation link shown in brackets after `org` (Kaseya (Pulseway)). */
-  orgAlso?: Link;
+import type { YearMonth } from './lib/months';
+
+export interface Link {
+  label: string;
+  href: string;
+  /** Opens in a new tab: other sites and the CV file. */
+  newTab?: boolean;
+}
+
+/** A profile of mine on another site, with my name there. */
+export interface Profile extends Link {
+  handle: string;
+}
+
+/** A line of the "in short" panel. `lights` names the months it lights up on the coil. */
+export interface Fact {
   title: string;
-  dates: string;
-  context: string;
-  bullets: string[];
-  more?: string[];
-  /** Visually hidden label after "More", without the leading space (e.g. `about Lumigo`). */
-  moreLabel?: string;
-  chips: string[];
-};
-export type Job = Role | { id: string; heading: string; dates: string; roles: Role[] }; // Digis card
-export type Project = {
-  name: Link;
-  status: string;
-  summary: string;
-  stats?: Fact[]; // label = big number, text = caption
-  story?: { lead: string; text: string }; // lead is bold; text has no leading space
+  text: string;
+  href: string;
+  lights?: string;
+}
+
+export interface Role {
+  id: string;
+  org: string | Link;
+  title: string;
+  /** First and last month: they place the job on the coil. */
+  from: YearMonth;
+  to: YearMonth;
+  /** Printed instead of the months when only the years are certain. */
+  dates?: string;
+  note?: string;
+  product?: Link;
+  say: string;
   bullets?: string[];
   more?: string[];
   moreLabel?: string;
-  chips: string[];
-  links?: Link[]; // label has no trailing arrow; the renderer adds "↗"
-};
-export type MoreProject = { name: Link | string; text: string; status: string };
-export type SkillGroup = {
-  name: string;
-  core: string[];
+  tags: string[];
+}
+
+export type ProjectId = 'gigamixer' | 'big-s-studio' | 'split-brain' | 'bandcogs' | 'bandcamp-daily';
+
+export interface Project {
+  id: ProjectId;
+  name: Link;
+  state: string;
+  /** Not finished yet: the state mark is blue instead of amber. */
+  wip?: boolean;
+  /** Columns the card takes, out of twelve. */
+  width: 5 | 7 | 12;
+  text: string;
+  bullets: string[];
   more?: string[];
-  /** Hidden label after "<n> more", without the leading space (e.g. `AI and LLM skills`). */
   moreLabel?: string;
   note?: string;
-};
-export type Section = { heading: string; sub?: string };
+  tags: string[];
+  go: Link;
+}
+
+export interface SmallProject {
+  name: string;
+  href?: string;
+  text: string;
+  state: string;
+}
+
+/** A skill. With `href` and `at` it links to the place it was used. */
+export interface Skill {
+  name: string;
+  href?: string;
+  at?: string;
+}
+
+export interface SkillGroup {
+  name: string;
+  main: Skill[];
+  note?: string;
+  more?: string[];
+}

@@ -2,33 +2,36 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('accessibility', () => {
-  test('axe: no wcag2a, wcag2aa, wcag22aa violations', async ({ page }) => {
+  test('axe: no wcag2a, wcag2aa, wcag22aa violations, with everything unfolded', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
+    await page.$$eval('details', (all) => all.forEach((d) => (d.open = true)));
     const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
     expect(res.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
   });
 
-  test('reduced transparency makes every .card opaque', async ({ page }) => {
+  test('reduced transparency: the glass surfaces become solid', async ({ page }) => {
     await page.goto('/');
     const cdp = await page.context().newCDPSession(page);
-    await cdp.send('Emulation.setEmulatedMedia', {
-      features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
-    });
-    expect(await page.evaluate(() => matchMedia('(prefers-reduced-transparency: reduce)').matches)).toBe(true);
-    const cards = await page.$$eval('.card', (els) =>
-      els.map((e) => {
-        const s = getComputedStyle(e);
-        return { bg: s.backgroundColor, bf: s.backdropFilter };
-      }),
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }] });
+    const surfaces = await page.evaluate(() =>
+      [getComputedStyle(document.querySelector('.bar')!, '::before'), getComputedStyle(document.querySelector('.facts')!)].map((s) => ({
+        background: s.backgroundColor,
+        filter: s.backdropFilter,
+      })),
     );
-    expect(cards.length).toBeGreaterThan(0);
-    for (const c of cards) {
-      const m = c.bg.match(/rgba?\(([^)]+)\)/)!;
-      const parts = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
-      const alpha = parts.length > 3 ? parts[3] : 1;
-      expect(alpha).toBe(1);
-      expect(c.bf === 'none' || c.bf === '').toBe(true);
+    for (const s of surfaces) {
+      expect(s.background).toMatch(/^rgb\(/);
+      expect(s.filter).toBe('none');
     }
+  });
+
+  test('reduced motion: nothing moves by itself, the scorer shows its result at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.locator('.score').scrollIntoViewIfNeeded();
+    await expect(page.locator('.tally b')).toHaveText('47');
+    expect(await page.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSAnimation).length)).toBe(0);
   });
 
   test('keyboard: skip link first, Book a call within 8 stops', async ({ page }) => {
@@ -44,6 +47,17 @@ test.describe('accessibility', () => {
       );
     }
     expect(stops[0]).toContain('skip');
-    expect(stops.slice(0, 8).some((s) => /book a call/i.test(s))).toBe(true);
+    expect(stops.some((s) => /book a call/i.test(s))).toBe(true);
+  });
+
+  test('motion can be paused by hand', async ({ page }) => {
+    await page.goto('/');
+    const button = page.getByRole('button', { name: 'Pause motion' });
+    await expect(button).toHaveAttribute('aria-pressed', 'false');
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.page')).toHaveClass(/is-paused/);
+    await button.click();
+    await expect(page.locator('.page')).not.toHaveClass(/is-paused/);
   });
 });

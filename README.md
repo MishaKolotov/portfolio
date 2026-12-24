@@ -1,36 +1,57 @@
-# portfolio
+# mikhailkolatau.eu
 
-Personal site of Mikhail Kolatau. Static Next.js 16 + React 19, no UI library, one client component written in this repo (the hash-opener); the only other is the third-party Vercel Analytics component from `@vercel/analytics`.
+Portfolio of Mikhail Kolatau, Senior Full-Stack AI Engineer: <https://mikhailkolatau.eu>. One static page on Next.js 16
+and React 19, no UI library.
 
-## Scripts
+The coil on the first screen is raw WebGL2, no Three.js. One turn is a year, one pane is a month, 2016 to now, and the
+dashed pane is the next role. It flies along with the scroll and lights up the months of the job on screen.
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | local dev server |
-| `npm run build` / `npm start` | production build / serve it |
-| `npm test` | vitest, offline unit and structure tests |
-| `npm run e2e` | Playwright (Chrome) against a fresh build on port 3100 |
-| `npm run check` | `tsc --noEmit` + `test` + `e2e`; must be green before a release |
-| `npm run build:llms` | regenerates `public/llms.txt` from `src/content.ts` (a test fails on drift) |
-| `npm run build:cv` | rebuilds `public/Mikhail_Kolatau_CV.pdf` (see below) |
-| `npm run render:sky` | re-renders the sky background asset |
-| `npm run check:links` | requests every external link from `src/content.ts`; needs network, not part of `check` |
+## Where things are
 
-## Environment
+- `src/content.ts` holds the words, numbers and links about me. Button labels and section headings are in the components.
+  Change `UPDATED` there when the words change: the sitemap and the markup for search engines print it.
+- `src/lib/coil.ts` draws the coil, `src/lib/scenes.ts` ties it to the page, `src/lib/page-effects.ts` has the small pointer and scroll effects.
+- `src/components/art/` has the project pictures, plain SVG.
+- `src/app/globals.css` is all the CSS.
 
-- `NEXT_PUBLIC_SITE_URL`: absolute origin used for canonical, Open Graph, sitemap and JSON-LD (for example a custom domain). Falls back to `https://$VERCEL_PROJECT_PRODUCTION_URL`, then `http://localhost:3100`. A Vercel production build with neither variable set fails on purpose.
+The page reads the same without JavaScript, without WebGL and with reduced motion. The scene loads after the page does.
 
-## CV
+## Search engines and AI bots
 
-The PDF is not authored here: `build:cv` builds it from the CV source HTML in a separate private local repo, so it needs that checkout on the machine. The built PDF is committed.
+- `src/lib/jsonld.ts` describes the site, the person and the projects in schema.org terms. A test checks that the page says the same.
+- `public/llms.txt` is the whole page as plain text.
+- `src/app/robots.ts` lets everyone in, search and AI bots are named one by one.
+- `src/lib/site-url.ts` is the one address of the site. In production every `*.vercel.app` address redirects to it, see `next.config.ts`.
+- `npm run indexnow` tells Bing, Yandex and the other IndexNow engines that the page has changed. Run it after a deploy that changed the words.
 
-Set these in a git-ignored `.env.local` (or the shell):
+## Run
 
-- `CV_SOURCE_DIR`: directory holding the source CV HTML. No default; the script exits with a message when it is unset or missing.
-- `CHROME_PATH`: Chrome binary used to print the PDF. Defaults to the standard macOS location.
+```bash
+npm install
+npm run dev
+```
 
-The e2e CV check extracts the PDF text with `pdftotext`, so it needs poppler on `PATH`; without it that test is skipped with a message.
+## Check
 
-## Content
+```bash
+npm run check
+```
 
-All copy lives in `src/content.ts`. Page text must match `docs/mock/index.html`; change the mock and the content together. Two sentences of the page copy were corrected after a final fact-check, and the mock under `docs/mock` was updated to match.
+Types, unit tests and Playwright on a production build, desktop and phone. The PDF check reads the file with `pdftotext`
+(poppler), or with PDFKit on a Mac. `npm run check:links` asks every external link if it is still alive, it needs the network.
+
+The unit tests also guard the content: no private data, no skill that was not used, project numbers that add up.
+
+## Generated files
+
+| Command | Writes | From |
+| --- | --- | --- |
+| `npm run build:llms` | `public/llms.txt` | `src/content.ts` |
+| `npm run build:images` | link preview and icons in `src/app/` | the running site and `icon.svg` |
+| `npm run build:cv` | `public/Mikhail_Kolatau_CV.pdf` | a CV outside this repo, `CV_SOURCE_DIR` in `.env.local` |
+
+The output is committed. A test fails when `llms.txt` is behind the content.
+
+## Deploy
+
+Vercel, on every push to `main`.

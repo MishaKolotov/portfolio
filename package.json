@@ -8,11 +8,12 @@
     "start": "next start",
     "test": "vitest run",
     "e2e": "playwright test",
-    "render:sky": "node --experimental-strip-types scripts/render-sky.mts",
     "check:links": "node --no-warnings --experimental-strip-types scripts/check-links.mts",
     "check": "tsc --noEmit && npm test && npm run e2e",
     "build:cv": "node --no-warnings --experimental-strip-types scripts/build-cv.mts",
-    "build:llms": "node --no-warnings --experimental-strip-types scripts/build-llms.mts"
+    "build:llms": "node --no-warnings --experimental-strip-types scripts/build-llms.mts",
+    "build:images": "node --no-warnings --experimental-strip-types scripts/build-images.mts",
+    "indexnow": "node --no-warnings --experimental-strip-types scripts/indexnow.mts"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",

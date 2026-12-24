@@ -1,4 +1,4 @@
-// Builds public/Mikhail_Kolatau_CV.pdf from the CV source HTML in a private local repo (read only):
+// Builds public/Mikhail_Kolatau_CV.pdf from the CV source HTML in CV_SOURCE_DIR (read only):
 // removes the phone number element and its separator, then prints via headless Chrome.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
@@ -24,15 +24,14 @@ let html = readFileSync(srcHtml, 'utf8');
 
 // Phone-shaped text: optional +, then 9+ digits with spaces, dots, dashes or parentheses between them.
 const PHONE = String.raw`\+?\d(?:[\s().-]?\d){8,}`;
-// The phone element (span or tel: link) plus the separator that follows it, located by shape, not by value.
-const phoneEl = new RegExp(`<(span|a)\\b[^>]*>\\s*${PHONE}\\s*</\\1>\\s*(?:·|&middot;|&#183;)\\s*`, 'i');
+// The phone element (span or tel: link) with its label and the separator that follows it, located by shape, not by value.
+const phoneEl = new RegExp(`(?:Phone:\\s*)?<(span|a)\\b[^>]*>\\s*${PHONE}\\s*</\\1>\\s*(?:·|&middot;|&#183;|\\|)\\s*`, 'i');
 if (!phoneEl.test(html)) throw new Error('phone element not found in source CV');
 html = html.replace(phoneEl, '');
 
-// Fail loudly if anything phone-shaped is left in the contact block (from the first mailto: to the next line break).
-const at = html.indexOf('mailto:');
-const block = html.slice(at, html.indexOf('<br', at)).replace(/<[^>]*>/g, ' ');
-if (new RegExp(PHONE).test(block) || /tel:/i.test(html)) throw new Error('phone-shaped text still present in contact block after strip');
+// Fail loudly if anything phone-shaped is left in the visible text.
+const text = html.slice(html.indexOf('<body')).replace(/<[^>]*>/g, ' ');
+if (new RegExp(PHONE).test(text) || /\btel:|phone:/i.test(html)) throw new Error('a phone number or its label is still in the CV after the strip');
 
 // Resolve relative assets (fonts/) against the source directory.
 html = html.replace(/<head([^>]*)>/i, `<head$1><base href="${pathToFileURL(srcDir).href}">`);

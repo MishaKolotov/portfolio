@@ -1,173 +1,214 @@
 # Mikhail Kolatau
 
-> Senior Full-Stack AI Engineer (TypeScript, React, Angular, Node.js)
+> Senior full-stack AI engineer in Warsaw, remote, open to work. Node.js and Postgres backends, LLM evals and guardrails. Worked with OpenAI's AI Lab.
 
-I build AI products. And I test the models behind them.
+The same words as on https://mikhailkolatau.eu, as plain text. Last changed on 2026-12-24.
 
-Ten years building web products in TypeScript. Since 2025, AI work too: Lumigo, OpenAI's AI Lab on contract, and my own LLM job-search bot in production.
+Senior Full-Stack AI Engineer. Mikhail Kolatau, Warsaw.
 
-Open to a new role · can start in two weeks
-Warsaw (CET) · EU work-authorised · remote in Europe · B2B through my own company · English: full professional
+I build AI products from database to UI. And I test the models.
+
+Ten years of web development, the last two with AI. I design the tables, build the API and the job queue, put checks around the model and then the UI on top. My own AI job-search bot has been in production since June 2026.
+
+Open to a new role, can start right away.
+Warsaw (CET), remote. Authorised to work in Poland, B2B through my own Polish sole proprietorship (JDG), no sponsorship needed. English: full professional.
+
+- My own AI product: GigaWork finds jobs for me. I built all of it: 18 sources, the job queue in Postgres, the model calls with their checks and the Telegram chat I read it in.
+- Full-stack at work: Spring Boot and Angular at Oreamnos, PHP and Angular at Strateg Group. My own products run on Node.js, Postgres and Python.
+- OpenAI AI Lab: Aug to Oct 2026, on contract. I wrote hard software-engineering tasks for OpenAI's models and graded the answers. Promoted to reviewer a week in.
+- 10 years: of web development, 2016 to now. At Kaseya I led a team of five, at Lumigo I was the main author of the LLM monitoring UI.
 
 ## Contact
 
 - Book a call: https://calendar.app.google/jp7854e7MJPsHjSCA
-- Email: mishakolotov1@gmail.com
-- Telegram: https://t.me/gigamike666
+- E-mail: mishakolotov1@gmail.com
 - LinkedIn: https://linkedin.com/in/mikhail-kolatau
 - GitHub: https://github.com/MishaKolotov
+- Telegram: https://t.me/gigamike666
+- CV: https://mikhailkolatau.eu/Mikhail_Kolatau_CV.pdf
+
+I can start right away.
 
 ## Experience
 
-### Contract work through Digis
-Feb 2026 → now · Digis is a contracting agency
+### OpenAI AI Lab · AI Evaluation Expert and Domain Reviewer
+Aug to Oct 2026. Contract through Digis, a contracting agency.
 
-#### OpenAI AI Lab · AI Evaluation Expert and Domain Reviewer
-Aug → Oct 2026 · alongside Oreamnos
-
-I wrote hard software research tasks, ran the model on them and graded its answers against a rubric.
-- Three tasks delivered. Each came with a rubric of 60 to 97 items, every item backed by a source.
+I wrote hard software-engineering tasks, ran the model on them and graded its answers against a rubric.
+- Three tasks delivered. Each came with a scoring rubric of 60 to 97 items, every item backed by a source.
 - Promoted to reviewer of other experts' tasks a week in. Five submissions reviewed.
 - I ran the model on every task to find where it really failed, and wrote up each failure with the source that disproves it.
-- Built tooling for the work: five Claude Code skills and a rubric linter that runs on every edit.
+- Built tooling for the work: five Claude Code skills and a rubric checker that runs on every edit.
 Stack: LLM evals, rubric design, Claude Code
 
-#### Oreamnos · Senior Full-Stack Engineer
-Feb 2026 → now
+### Oreamnos · Senior Full-Stack Engineer
+Feb to Jun 2026. Contract through Digis.
 
-Four Angular products and a Spring Boot service for German compliance teams.
-- Main frontend author of two products: document management and a whistleblowing platform.
-- Built the design system for the e-invoice product from scratch in Atomic Design: 15 atoms, 12 molecules, 4 organisms.
-- Wrote the Playwright E2E suite, 169 tests in 31 files.
-- Put a Tiptap rich-text editor (React 19) inside the Angular app, with support for collaborative editing. Built a reporting library with drag-and-drop dashboards on GridStack and ECharts.
-- E-invoice validation product, merged to staging. I built the Angular 21 frontend on that design system, plus part of the Spring Boot backend (multi-tenancy, sign-up with email verification, rate limiting).
+Compliance software for German companies. I built part of the backend, led the frontend and ran the calls with the client.
+- E-invoice product, the backend in Java 21 and Spring Boot: settings and dashboard endpoints, tenant isolation with Hibernate. All of it merged to staging.
+- Sign-up with e-mail verification and a limit per IP address. If the same e-mail signs up twice at the same moment, one gets the account and the other a clear conflict error (HTTP 409).
+- Same product, the frontend: Angular 21 on an Atomic Design system I built from scratch.
+- Set up AI agents for code review and QA on the project. The reviewers had no tools for editing files.
+- Main frontend author of two more products, document management and a whistleblowing platform. Mentored two junior developers.
+- Wrote the Playwright E2E suite, 169 tests in 31 files. Put a Tiptap rich-text editor (React 19) inside the Angular app.
 - Second-largest contributor to the shared design system of 80 components, used by three product apps. Led its upgrade from Angular 20 to 21 in a day.
-Stack: Angular 21, Atomic Design, Nx, NgRx Signals, PrimeNG, Tailwind 4, Tiptap, Playwright, Spring Boot, Keycloak, WCAG AA
+Stack: Java 21, Spring Boot, Hibernate, multi-tenancy, Angular 21, Nx, Playwright, Keycloak
 
 ### Pynea · Senior Software Engineer
-Feb → Apr 2026 · fixed-scope contract, alongside Oreamnos
+Feb to Apr 2026. Fixed-scope contract, alongside Oreamnos.
 
 Enterprise HR software, London-based. Next.js 15 and TypeScript, a monorepo of 17 packages.
+- Built the access-control screens of a multi-tenant product (custom roles, seat types, permissions) and interview scheduling on GraphQL.
 - Led the redesign of the Settings area, 8+ screens, from Figma to production.
-- Built interview scheduling on GraphQL, plus roles and permissions for the multi-tenant product.
-- Fixed keyboard focus in the shared dialog system: a focus trap that blocked inputs, and focus handling in nested drawers and dialogs.
-Stack: Next.js 15, React 18, GraphQL / Apollo, Zustand, Radix, Storybook, Turborepo
+Stack: Next.js 15, React 18, GraphQL, Apollo, Zod, Turborepo
 
 ### Lumigo · Senior Software Developer
-Feb → Nov 2025 · ended when the company was acquired
+Feb to Nov 2025. Ended when the company was acquired.
 
-Monitoring for cloud and LLM apps. A frontend monorepo of 100+ packages.
-- Main author of the AI / LLM part of the product UI.
-- Shipped the LLM evaluation screens and wrote, on my own, the module that aggregates their scores.
+Monitoring for cloud and LLM apps. I was the main author of the LLM monitoring UI and led the frontend.
 - Built the LLM trace view for five providers, with token cost per call and OpenTelemetry spans.
+- Shipped the LLM evaluation screens. Sole author of the module that aggregates their scores.
+- Main author of Logs Live Tail, real-time log streaming over GraphQL subscriptions.
+- Ran releases every two weeks, gave live customer demos, mentored engineers and led code reviews.
 - The five providers: OpenAI, Anthropic, Amazon Bedrock, Gemini, Vertex.
-- Second most active contributor to the frontend over the period.
-- Main author of Logs Live Tail, real-time log streaming over GraphQL subscriptions. Built the LLM traces table on AG Grid with server-side loading.
-- Ran releases every two weeks and live customer demos, mentored engineers, led code reviews.
-Stack: Angular 19, Nx, RxJS, AG Grid, Cytoscape.js, Highcharts, Cypress, feature flags
+- Second most active contributor to the frontend over the period, in a monorepo of 100+ packages.
+Stack: LLM observability, LLM evals, OpenTelemetry, GraphQL subscriptions, Angular 19, RxJS, Cypress
 
 ### Kaseya (Pulseway) · Software Development Engineer
-Aug 2021 → Feb 2025
+Aug 2021 to Feb 2025.
 
-Remote monitoring software for IT teams. Led the team and ran hiring interviews.
-- Moved the app from Angular 12 to 18: build time 272 s → 99 s, known vulnerabilities 65 → 3.
+Remote monitoring software for IT teams. I led a team of five without the formal title and ran the hiring interviews.
+- Moved the app from Angular 12 to 18. Build time went from 272 s to 99 s, known vulnerabilities from 65 to 3.
+- White-label build on a feature branch: the brand name became a setting across the C# controllers, the Razor views and the frontend. 2,170 unused files removed.
 - Built the Security page (two-factor enforcement, IP allow-list) and the shared search and filter bar.
 - Moved 30% of components from legacy LESS to Tailwind and added React modules to the Angular app through Module Federation.
-- White-label build on a feature branch: the brand name became a setting across the app's views and code, 2,170 unused files removed.
-Stack: Angular, AngularJS, NGXS, NgRx, Module Federation, React widgets, Tailwind
+Stack: Angular 12 to 18, some C#, React, Module Federation, NgRx, NGXS
 
 ### ICE Mortgage Technology · Senior Software Development Engineer
-Mar 2020 → Aug 2021
+Mar 2020 to Aug 2021.
 
 A large US mortgage platform, part of Intercontinental Exchange. Angular with React modules inside.
 - Designed the layer that lets the Angular and React parts of the product talk to each other.
 - Cut page load time from about 4.5 s to 2.7 s.
 Stack: Angular, React, Redux, micro-frontends, Jest, GitLab CI
 
-### Earlier: Strateg Group, Full-Stack Developer (Angular 2+, PHP), 2016–2020
-A start-up in Minsk. I chose Angular 2+ as the main framework, built the backend on Symfony and Laravel, and took features from requirements to release.
-Stack: Angular 2+, Symfony, Laravel
+### Strateg Group · Full-Stack Developer
+2016 to 2020.
+
+A start-up in Minsk, my first job on the web. Backend in PHP on Symfony and Laravel with MySQL, a task tracker with Agile boards among the things I built. I chose Angular 2+ for the frontend and took features from requirements to release.
+Stack: PHP, Symfony, Laravel, MySQL, Angular 2+
 
 ## Projects
 
-My own projects. The specs, decisions and measurements are mine. Claude Code, an AI coding agent, writes most of the code.
+Each one started as my own problem: finding work, mixing a band, picking music, getting through a hard book. I built every project end to end, and the numbers are my own measurements.
 
 ### GigaWork · in production since June 2026
-A Telegram bot that finds jobs for me. It pulls postings from 18 sources, drops the wrong ones with simple rules before any model call, and has a model score the rest.
-- 37,702: postings collected by October 2026
-- 47 of 60: good postings (ones I applied to or the bot sent me) pass the scorer I shipped. The old one, re-run, passes 35.
-- One thing I caught by measuring. The bot was paying a model to score postings that had nothing to do with my work, nurses and lawyers among them: 1,365 of 4,845 paid scores in three weeks came out near zero. I added a free check on the job title that runs before any paid call.
-- I test scoring on 80 real postings labelled by outcome. After a model change I re-ran them: scores fell about 8 points and the live threshold of 60 still held.
-- Posting text reaches the model wrapped as data, as a defence against prompt injection. The agents that read it get only allow-listed tools.
-- The job queue is plain Postgres. Workers take rows with an atomic claim, with no separate queue service.
-- It also built CVs and cover letters on demand from a structured record of my whole career, with the facts pinned so nothing got invented.
-- If one model provider fails, the next one takes over. A failed provider is parked for its retry window (a circuit breaker).
-- 11 LLM-judge agents check each generated CV, and two can block it. The judges are not yet checked against human labels.
-- An e-mail application goes out only after I press Send, and never twice.
-- I measured the Batch API at 2.3 times the price of cached calls ($0.0047 against $0.0020 per posting), so I dropped it before launch.
-Stack: TypeScript, Next.js, Node.js, Postgres (Neon), SQL, Drizzle, Claude, Gemini, Zod, Vitest
-Scoring code on GitHub: https://github.com/MishaKolotov/llm-job-triage
+A Telegram bot that finds jobs for me. I built the whole chain, from the tables in Postgres to the card I read in the chat. The live version is private, its scoring core is public.
+One thing I caught by measuring. The bot was paying a model to score postings far from my work, nurses and lawyers among them. I added a free check on the job title that runs before any paid call.
+1,365 of 4,845 paid scores in three weeks came out near zero.
+- Collect: A Next.js endpoint on Vercel reads 18 sources every four hours and drops the duplicates.
+- Filter: Plain rules go first, they cost nothing. One posting in five gets as far as a model.
+- Queue: What is left waits in Postgres. An atomic claim gives each posting to one worker.
+- Score: A Node.js worker on my Mac calls the model for structured output. If a provider fails, the next one takes over.
+- Send: I get a card in Telegram. An e-mail goes out only when I press Send, and at most once.
+- On 6 of the first 11 cards the model had added technologies the posting never named. Now code looks for each one in the text and drops what is not there.
+- I let the model reason before it gave the score, and it got worse: 37 to 42 good postings passed instead of 47. So the number comes first.
+- The Batch API is half the price on paper. For me it cost more than twice as much as cached calls ($0.0047 against $0.0020 per posting), so I dropped it before launch.
+- Scoring is tested on 80 real postings labelled by outcome. When the model changed, scores dropped about 8 points and the old threshold would have lost about half of the good ones. In November a new prompt passed 37 of 60 good postings and the old one 44 of 59, so the new one never went live.
+- Background work on Vercel froze once the response was out, so the queue moved into Postgres. A claim is one atomic insert, a stuck one frees itself after 10 minutes. 11 tables, 37 migrations.
+- Two runs that overlapped could score the same postings and pay for them twice. I found it in an audit, now one lock covers the whole run.
+- An old card cannot send a new letter. If the letter was written again since, the bot refuses the old Send button.
+- A model provider that fails is parked until its retry window ends (a circuit breaker).
+- Posting text reaches the model wrapped as data, as a defence against prompt injection. The browser agent gets 13 allow-listed tools and nothing else.
+- Over 7,000 tests run without the network, and mutation testing checks the tests themselves.
+- Until October 2026 it also built CVs from a structured record of my career, with 11 LLM-judge agents checking each one. I never checked those judges against human labels.
+- Good postings are the ones I applied to or the bot sent me. The scorer I shipped on 5 October passes 47 of them, the old one 35. Another model does the scoring now and my threshold is 20 points lower. It passes 50 of 60, and more weak ones get through too. I tuned on the same postings, so these numbers are a bit optimistic.
+- 153,884 postings collected by December 2026.
+Stack: Node.js, TypeScript, PostgreSQL (Neon), Drizzle, Next.js, Claude, Gemini, Zod, Vitest
+Scoring core on GitHub: https://github.com/MishaKolotov/llm-job-triage
 
 ### GigaMixer · live
-Mixing a multitrack recording in the browser. You type what is wrong ("the vocal is buried") and a model turns it into a checked list of changes.
-- A cheap model answers first. If the answer fails validation or the call fails, it retries once on a stronger model.
-- Guardrails live in code, not in the prompt: the server clamps every change the model proposes to an allowed range.
+A mixing assistant for band recordings. You type what is wrong ("the vocal is buried") and a model turns it into a checked list of changes.
+- A Next.js API, a job queue in Postgres (FOR UPDATE SKIP LOCKED) and a Python worker that goes through 12 stages and reports progress.
+- Guardrails live in code, not in the prompt. The server clamps every number to an allowed range and rejects a plan that quotes words the user never wrote.
+- A stuck job goes back to the queue after two hours and is marked as failed after three attempts.
+- Tracks go from the browser straight to Cloudflare R2 through signed links that live one hour. The server checks the sizes.
+- Row-level security is on for every table and no policy opens it, so only the server can reach the data.
+- A cheap model answers first. If the answer fails validation or the call fails, it retries once on a stronger one. Every call is logged with its cost, and there is a daily budget.
 - A test set of 150 labelled phrases with pass thresholds, including attempts to trick the model.
-- A Python worker separates instruments from a recording with local models.
-Stack: Next.js, Anthropic SDK, tool calling, shadcn/ui, Demucs, Supabase, Cloudflare R2
+The app is in Russian for now.
+Stack: Python, Node.js, PostgreSQL (Supabase), Next.js, Cloudflare R2, Claude API, tool calling
 Open the app: https://automix-delta.vercel.app
 
-### Bandcogs · in progress
-An app for bands, mobile first. A band runs its activity in the app and sees where the members expect different things. I am building it now.
-- One Nx monorepo holds the Next.js web app, the NestJS API and the React Native app on Expo.
-- The mobile app has Apple sign-in, audio playback and animations on Reanimated.
-Stack: React Native, Expo, Next.js 16, NestJS, Nx, TanStack Query, Supabase
-Open the app: https://bandcogs.vercel.app
-
 ### big-s-studio · live
-The site of my recording studio. Artists leave comments right on the audio waveform, and I update the site from a Telegram bot. It has its own design system.
-- 63 design tokens (colours, fonts, spacing) from one JSON source, generated as code for web, iOS, Android and Windows.
-- The build fails if text contrast drops below WCAG AA, the accessibility standard.
-Stack: Next.js 16, React 19, Server Components, Web Audio API, design tokens, Drizzle
+The site of my recording studio. Artists leave comments right on the audio waveform, and I update the site from a Telegram bot.
+- 20 Postgres tables: mixes, versions, comments, a release queue. The rate limiter is one atomic query.
+- A music picker runs three times a day as a durable workflow. It was once started twice at the same moment, so now a lock in the database turns the second start away.
+- One sweep over the whole site found and fixed 62 bugs, a race in version numbers and duplicate posts from webhook retries among them.
+- 63 design tokens from one JSON source, generated as code for web, iOS, Android and Windows. The build fails if a key colour pair drops below WCAG AA contrast.
+Stack: Next.js 16, PostgreSQL (Neon), Drizzle, Vercel Workflow, Telegram bot, Web Audio API
 Open the site: https://gigamike666.com
 
-### bandcamp-daily · runs daily
-Picks one new release a day from my Bandcamp collection. A small audio model compares how releases sound, and that raised ranking quality (MRR) from 0.118 to 0.200. I tuned and tested on the same data, so the number is optimistic.
-Stack: TypeScript, Node.js 20, ONNX, embeddings, GitHub Actions
+### Split Brain · live
+A 3D browser game about distributed systems. The band split in two, and you hold the system together on a tour of twelve cities, one for each chapter of “Designing Data-Intensive Applications”.
+- Every level is a deterministic simulation of a real backend problem: replication, sharding, transaction isolation, leader election.
+- Over 3,000 tests, and a bot that plays the game in a real browser.
+I built it to study the book, so this is not production experience. The game is in Russian for now, the cover is in English.
+Stack: distributed systems, TypeScript, Three.js, Vitest, Playwright
+Play it: https://split-brain.vercel.app
+
+### Bandcogs · in progress, no users yet
+Gets a raw band recording ready for mixing: cuts it into songs, names the tracks, repairs defects and explains every step with numbers. The Python engine works, I am building the web version now.
+- It measures every track and makes a plan first, and nothing is written before I approve it. For a real session of 36 tracks and five songs the planning step took 3 min 23 s.
+- It began as a mobile app: first a band diary you could ask questions (RAG), then an AI coach that read plugin screenshots. I cut both and kept the part that prepares the recording.
+- The diary answered questions from the band's own notes. Full-text and vector search ran side by side, and one ranked list came out (Python, FastAPI, Postgres).
+- Every answer showed its sources. Code dropped a claim that had none, and when the search found nothing the model was not called at all.
+- The coach read plugin settings from screenshots: 530 of 530 EQ values right on 43 labelled ones, and none of 12 prompt injections got through. I tuned the prompt on the same screenshots, so take it as the best case.
+Stack: Python, NumPy, ffmpeg, FastAPI, RAG
+Open the preview: https://bandcogs.vercel.app
+
+### bandcamp-daily · runs inside my studio site
+Finds new music for me. Up to three times a day it picks one fresh Bandcamp release that fits my own collection.
+- A small audio model compares how releases sound, and that raised ranking quality (MRR, where 1 is perfect) from 0.118 to 0.200. Tuned and tested on the same data, so the number is optimistic.
+- The repo is the standalone version, 324 tests.
+Stack: Node.js 20, TypeScript, ONNX, embeddings
+Code on GitHub: https://github.com/MishaKolotov/bandcamp-daily
 
 ### More projects
 
-- agent-harness (public repo): Safety rules for coding agents. Every rule has a test that proves it blocks what it should.
-- ctaio-jobfit (live demo): Matches a CV to 406 open postings with one model call.
-- under-big-black-sun (live): A photo zine in English and Polish. Payload CMS, Next.js 15, Postgres.
-- SpeakNow (public repo): Video recording in the browser that adapts quality to connection speed. Angular 21.
-- Manyas E2E (public repo): Playwright tests for a survey in 10 languages on three devices. Client work.
-- MixFeedback (public repo): Real-time comments on a track. NestJS, Angular 19. A study project.
-- quiz (private repo): My study tool. A model grades spoken answers about code against a rubric.
-- tg-summary-bot (runs locally): Summarises long Telegram chats with Gemini. Python.
+- agent-harness (public repo): Safety rules for coding agents. Every rule has a test that proves it blocks what it should. https://github.com/MishaKolotov/agent-harness
+- ctaio-jobfit (live demo): Matches a CV to 406 open roles. One model call reads the CV, plain code does the ranking. https://ctaio-jobfit.vercel.app
+- quiz (private repo): My study tool. A model grades spoken answers about code. I labelled 40 answers and ran each one three times: it passed all 30 strong runs and none of the 60 weak runs.
+- under-big-black-sun (live): A photo zine in English and Polish. Payload CMS, Next.js 15, Postgres. https://under-the-big-black-sun.vercel.app
+- MixFeedback (public repo): Real-time comments on a track. NestJS, WebSocket and Angular 19. A study project. https://github.com/MishaKolotov/mixfeedback
+- tg-summary-bot (runs locally): Summarises long Telegram chats with Gemini, in parts and then as a whole. Python.
+- SpeakNow (public repo): Video recording in the browser that adapts quality to connection speed. Angular 21. https://github.com/MishaKolotov/bandwidth-check
 
 ## Skills and stack
 
-- AI / LLM: structured outputs, tool calling, LLM evals, Claude API, prompt caching, LLM observability, LLM-as-judge, model routing and fallback, cheap model first, stronger one on failure, cost and latency tracking, prompt-injection defences, agents with least privilege, browser agents, human approval before irreversible steps, embeddings, cosine similarity, Whisper speech-to-text, Gemini
-- Frontend: TypeScript, JavaScript, Angular 2 → 21, React 18–19, Next.js 15–16, SSR, App Router, RxJS, Tailwind, HTML, CSS, Angular Signals, Server Components, React Native, Expo, AngularJS, SCSS, LESS, styled-components, CSS Modules, Web Components
-- State and data: NgRx Signals, TanStack Query, GraphQL, REST, Zod, NGXS, NgRx, Elf, Zustand, Redux, Apollo, React Hook Form, OpenAPI, WebSocket, AWS Amplify subscriptions
-- UI and design systems: design tokens, accessibility, WCAG AA, Figma to code, Storybook, PrimeNG, Angular Material, Radix, Mantine, shadcn/ui, Style Dictionary, Atomic Design, Tiptap, AG Grid, Cytoscape.js, ECharts, Highcharts, Recharts, visx, GridStack, i18n, Transloco
-- Backend: Node.js, PostgreSQL, SQL, Drizzle, Telegram bots, queues in Postgres, NestJS, Express, Payload CMS, Supabase, Neon, Upstash Redis, Spring Boot, Symfony, Laravel
-  Node and Postgres in production: only in my own products. At employers my backend work was Spring Boot and PHP.
-- Architecture: Nx monorepo, Module Federation, micro-frontends, Turborepo, multi-tenancy, roles and permissions, feature flags, large version migrations
-- Testing: Vitest, Playwright, Cypress, Jest, Jasmine, React Testing Library, MSW, unit, integration, E2E, visual regression
-- Tooling: Claude Code, Git, Vercel, CI/CD: GitHub Actions, GitLab CI, CircleCI, Docker, Vite, Webpack, Sentry, PostHog, Keycloak, OIDC
+- Backend and data: TypeScript, Node.js, PostgreSQL, SQL, Python, queues and locks in Postgres, idempotency, retries, Drizzle, Java, Spring Boot, Hibernate, PHP, Symfony, Laravel, MySQL, webhooks, Telegram bots, durable workflows, REST, FastAPI, NumPy, Zod, OpenAPI, Supabase, row-level security, Neon, Cloudflare R2, Upstash Redis, Payload CMS, WebSocket, Bash, some C#
+  Node.js and Postgres run in production in my own products, Python in my own projects. At employers my backend work was Spring Boot (merged to staging) and PHP.
+- AI / LLM: LLM evals, structured outputs, tool calling, RAG, AI agents, guardrails, Claude API, provider fallback, prompt caching, LLM observability, prompt-injection defences, LLM-as-judge, embeddings, hybrid search, cheap model first, stronger one on failure, cost and latency tracking, agents with least privilege, browser agents, spec-driven development, human approval before irreversible steps, image input, Whisper speech-to-text, Gemini API, Claude Code, Cursor
+- Architecture and delivery: multi-tenancy, rate limiting, large version migrations, Nx and Turborepo monorepos, CI/CD: GitLab CI, CircleCI, GitHub Actions, Vercel, Docker, micro-frontends, Module Federation, OpenTelemetry, feature flags, Keycloak, OIDC, Sentry, PostHog, Git, Vite
+- Frontend: React 18 and 19, Next.js 15 and 16, Angular 2 to 21, GraphQL, Apollo, Tailwind, Server Components, SSR, RxJS, NgRx, NGXS, Redux, Zustand, TanStack Query, React Native, Expo, Three.js, WebGL, Web Audio API, design systems, accessibility, WCAG AA, Storybook, AG Grid, ECharts, i18n
+- Testing: Vitest, Playwright, pytest, mutation testing, Cypress, Jest, unit, integration, E2E, React Testing Library, Jasmine
 
 ## How I work with AI agents
 
-ChatGPT in my daily work since 2022, Cursor at Lumigo, Claude Code now. I write the spec and a failing test first. One agent writes the code, a second one reviews it and cannot change files.
+ChatGPT in my daily work since 2022, Cursor at Lumigo, Claude Code now. Every bug fix starts with a failing test, every risky change with a written spec. The setup is public in agent-harness on GitHub, and I can show it on a call.
 
-- Spec before any behaviour change: the edit is blocked while the spec has open questions
-- Separate agents write, review and verify: diagnosis runs on a stronger model
-- Automatic guards: no secrets in commits, lint must pass, the turn cannot end while tests are red
-- Every guard is tested: with one case it must allow and one it must block
+- Spec before risky changes: an edit to prompts, scoring rules or the database schema is blocked while there is no spec, or it still has a TODO in it
+- Separate agents build, review and verify: the reviewer gets no tools for editing files, and the last agent tries to prove the fix wrong
+- Automatic guards, each one tested: an agent that tries to finish with red tests is sent back, and every guard has a case it must allow and one it must block
+- Lessons stay in the repo: what an agent finds out goes into a file, and a bug that got through becomes a test, a guard or a written rule
 
-## Outside of code
+## About me
 
-I record, mix and master bands from Warsaw's DIY hardcore-punk scene at big-s-studio. I also write my own audio analysis tools in Python.
-Trained as a quantum electronics engineer: BSc, BSUIR (Minsk), 2018 · English: full professional · Russian: native · Polish: A2
+I trained as a quantum electronics engineer in Minsk and have worked on the web since 2016. It was PHP and Angular first, then years of large Angular apps. Now I build the whole stack, the AI part included.
+After work I record, mix and master bands from Warsaw's DIY hardcore-punk scene at big-s-studio (https://gigamike666.com). I write my own audio analysis tools in Python, and GigaMixer and Bandcogs both come from that.
+I check things with a number, also when the number is not great. There are a few of those on this page.
+
+- Based in: Warsaw, Poland (CET). I work remotely.
+- Contract: B2B through my own Polish sole proprietorship (JDG). Authorised to work in Poland, no sponsorship needed.
+- Languages: English: full professional. Russian: native. Polish: A2.
+- Education: B.Sc. in Quantum Electronics Engineering, BSUIR, Minsk, 2018.

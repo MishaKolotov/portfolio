@@ -7,33 +7,34 @@ import { hasPhoneShape } from '../helpers/phone';
 
 const CV = '/Mikhail_Kolatau_CV.pdf';
 
-function findPdftotext(): string | null {
-  for (const dir of (process.env.PATH ?? '').split(path.delimiter)) {
-    const f = path.join(dir, 'pdftotext');
-    if (dir && existsSync(f)) return f;
-  }
-  return null;
+const PDFTOTEXT = (process.env.PATH ?? '').split(path.delimiter).map((dir) => path.join(dir, 'pdftotext')).find((f) => existsSync(f));
+
+/** Text of a PDF: pdftotext where it is installed, PDFKit on a Mac. */
+function pdfText(file: string): string | null {
+  if (PDFTOTEXT) return execFileSync(PDFTOTEXT, [file, '-'], { encoding: 'utf8' });
+  if (process.platform !== 'darwin') return null;
+  const script = `ObjC.import('PDFKit'); function run(a) { return $.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(a[0])).string.js; }`;
+  return execFileSync('osascript', ['-l', 'JavaScript', '-e', script, file], { encoding: 'utf8' });
 }
-const PDFTOTEXT = findPdftotext();
 
 test.describe('CV download', () => {
   test('both CV links point to the PDF', async ({ page }) => {
     await page.goto('/');
-    const links = page.getByRole('link', { name: 'Download CV (PDF)' });
+    const links = page.getByRole('link', { name: 'Download CV' });
     await expect(links).toHaveCount(2);
     for (const a of await links.all()) await expect(a).toHaveAttribute('href', CV);
   });
 
   test('PDF is served and has no phone number', async ({ request }) => {
-    test.skip(!PDFTOTEXT, 'pdftotext (poppler) not found on PATH; install poppler to run this check');
     const res = await request.get(CV);
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toContain('application/pdf');
     const dir = mkdtempSync(path.join(tmpdir(), 'cv-'));
     const file = path.join(dir, 'cv.pdf');
     writeFileSync(file, await res.body());
-    const text = execFileSync(PDFTOTEXT!, [file, '-'], { encoding: 'utf8' });
+    const text = pdfText(file);
+    test.skip(text === null, 'no PDF reader here: install poppler (pdftotext)');
     expect(text).toContain('Kolatau');
-    expect(hasPhoneShape(text)).toBe(false);
+    expect(hasPhoneShape(text!)).toBe(false);
   });
 });

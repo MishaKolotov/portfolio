@@ -1,95 +1,48 @@
-import { CAL_URL, EMAIL, earlier, experience, labels, sections } from '../content';
-import type { Role } from '../content';
-import { ExternalLink } from './ExternalLink';
-import { More } from './More';
-import { Chips, Points } from './parts';
+import { experience, experienceIntro } from '../content';
+import type { Role } from '../content.types';
+import { formatSpan } from '../lib/months';
+import { A, BigLink, Dots, More, Tags } from './ui';
 
-function RoleHeading({ role }: { role: Role }) {
+function Job({ role }: { role: Role }) {
+  const { org, product } = role;
   return (
-    <>
-      {typeof role.org === 'string' ? role.org : <ExternalLink className="x" link={role.org} />}
-      {role.orgAlso ? (
-        <>
-          {' ('}
-          <ExternalLink className="x" link={role.orgAlso} />)
-        </>
-      ) : null}
-      {' · '}
-      {role.title}
-    </>
-  );
-}
-
-function RoleBody({ role }: { role: Role }) {
-  return (
-    <>
-      <p className="ctx">{role.context}</p>
-      <Points items={role.bullets} />
-      {role.more ? (
-        <More label={labels.more} hidden={role.moreLabel}>
-          <Points items={role.more} />
-        </More>
-      ) : null}
-      <Chips items={role.chips} />
-    </>
+    <article className="job" id={role.id} data-pose={role.id}>
+      <div className="job-in">
+        <h3>{typeof org === 'string' ? org : <BigLink to={org} />}</h3>
+        <p className="role">
+          <b>{role.title}</b> {role.dates ?? formatSpan(role.from, role.to)}. {role.note}
+          {product ? (
+            <>
+              The product:{' '}
+              <A to={product} className="lnk">
+                {product.label}
+              </A>
+            </>
+          ) : null}
+        </p>
+        <p className="say">{role.say}</p>
+        {role.bullets ? <Dots items={role.bullets} /> : null}
+        {role.more ? (
+          <More label={role.moreLabel}>
+            <Dots items={role.more} />
+          </More>
+        ) : null}
+        <Tags items={role.tags} />
+      </div>
+    </article>
   );
 }
 
 export function Experience() {
   return (
-    <section id="experience">
-      <div className="label">
-        <h2>{sections.experience.heading}</h2>
-        <small>{sections.experience.sub}</small>
+    <section className="exp" id="experience" aria-labelledby="exp-title">
+      <div className="exp-head">
+        <h2 id="exp-title">Experience</h2>
+        <p>{experienceIntro}</p>
       </div>
-      <div className="body">
-        {experience.map((job) =>
-          'roles' in job ? (
-            <article className="card job" id={job.id} key={job.id}>
-              <header>
-                <h3>{job.heading}</h3>
-                <span>{job.dates}</span>
-              </header>
-              {job.roles.map((role, i) => (
-                <div className="sub" key={i} style={i === 0 ? { borderTop: 0, paddingTop: 0 } : undefined}>
-                  <header>
-                    <h3>
-                      <RoleHeading role={role} />
-                    </h3>
-                    <span>{role.dates}</span>
-                  </header>
-                  <RoleBody role={role} />
-                </div>
-              ))}
-            </article>
-          ) : (
-            <article className="card job" id={job.id} key={job.id}>
-              <header>
-                <h3>
-                  <RoleHeading role={job} />
-                </h3>
-                <span>{job.dates}</span>
-              </header>
-              <RoleBody role={job} />
-            </article>
-          ),
-        )}
-
-        <details className="card block" id="earlier">
-          <summary>{earlier.summary}</summary>
-          <div className="job" style={{ paddingTop: 0 }}>
-            <p className="ctx">{earlier.context}</p>
-            <Chips items={earlier.chips} />
-          </div>
-        </details>
-
-        <div className="card nudge">
-          <ExternalLink className="btn primary" link={{ label: labels.book, href: CAL_URL, external: true }} />
-          <a className="u" href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
-        </div>
-      </div>
+      {experience.map((r) => (
+        <Job key={r.id} role={r} />
+      ))}
     </section>
   );
 }

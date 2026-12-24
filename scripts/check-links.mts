@@ -26,7 +26,7 @@ function collect(value: unknown, out: Set<string>): void {
 
 const urls = new Set<string>();
 collect(content, urls);
-// Top-level string exports (for example CAL_URL) are used by components directly, not under an href key.
+// Links that are plain strings, not under an href key.
 for (const v of Object.values(content)) if (typeof v === 'string' && /^https?:\/\//.test(v)) urls.add(v);
 
 const UA = 'Mozilla/5.0 (compatible; link-check)';
@@ -54,7 +54,7 @@ async function check(url: string): Promise<{ url: string; result: string; verdic
   return { url, result: String(r), verdict: 'blocked' }; // 401/403/405/429/999 and 5xx: needs a human look, not auto-removal
 }
 
-const results = [];
+const results: Awaited<ReturnType<typeof check>>[] = [];
 for (const u of [...urls].sort()) {
   const r = await check(u);
   results.push(r);

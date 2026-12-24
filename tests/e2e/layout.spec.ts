@@ -13,38 +13,39 @@ test.describe('layout', () => {
     });
   }
 
-  test('at 800 no .fact .v is narrower than 200px', async ({ page }) => {
-    await page.setViewportSize({ width: 800, height: 900 });
+  test('nothing covers the links of the first screen on a tablet', async ({ page }) => {
+    await page.setViewportSize({ width: 600, height: 900 });
     await page.goto('/');
-    const widths = await page.$$eval('.fact .v', (els) => els.map((e) => e.getBoundingClientRect().width));
-    expect(widths.length).toBeGreaterThan(0);
-    for (const x of widths) expect(x).toBeGreaterThanOrEqual(200);
+    const covered = await page.evaluate(() =>
+      [...document.querySelectorAll('.hero a')].flatMap((a) => {
+        const r = a.getBoundingClientRect();
+        const free = [r.top + 3, r.bottom - 3].every((y) => a.contains(document.elementFromPoint(r.left + r.width / 2, y)));
+        return free ? [] : [a.textContent];
+      }),
+    );
+    expect(covered).toEqual([]);
   });
 
-  test('nav does not overflow at 200% zoom on 1440', async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+  test('nothing hides under the pause button', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => {
-      (document.body.style as CSSStyleDeclaration & { zoom: string }).zoom = '2';
+    const overlap = await page.evaluate(() => {
+      const button = document.querySelector('.calm')!.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(document.querySelector('.foot-line')!);
+      return [...range.getClientRects()].some((r) => r.right > button.left && r.bottom > button.top && r.top < button.bottom);
     });
-    const r = await page.evaluate(() => {
-      const nav = document.querySelector('nav') as HTMLElement;
-      const z = 2;
-      const box = nav.getBoundingClientRect();
-      const kids = [...nav.querySelectorAll('*')].map((e) => e.getBoundingClientRect());
-      return {
-        navRight: box.right,
-        navScrollOver: nav.scrollWidth - nav.clientWidth,
-        viewport: document.documentElement.clientWidth,
-        maxChildRight: Math.max(...kids.map((k) => k.right)),
-        docOver: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        z,
-      };
-    });
-    expect(r.docOver).toBeLessThanOrEqual(0);
-    expect(r.navScrollOver).toBeLessThanOrEqual(0);
-    expect(r.navRight).toBeLessThanOrEqual(r.viewport + 1);
-    expect(r.maxChildRight).toBeLessThanOrEqual(r.viewport + 1);
+    expect(overlap).toBe(false);
+  });
+
+  // Zooming a 1440 px window to 200% leaves 720 CSS pixels.
+  test('the top bar fits at 200% zoom', async ({ page }) => {
+    await page.setViewportSize({ width: 720, height: 450 });
+    await page.goto('/');
+    const [right, width] = await page.evaluate(() => [
+      Math.max(...[...document.querySelectorAll('.bar, .bar *')].map((e) => e.getBoundingClientRect().right)),
+      document.documentElement.clientWidth,
+    ]);
+    expect(right).toBeLessThanOrEqual(width);
   });
 
   test('targets are at least 24x24 or spaced by 24px (WCAG 2.5.8, inline exception)', async ({ page }) => {
@@ -53,7 +54,8 @@ test.describe('layout', () => {
       const els = [...document.querySelectorAll<HTMLElement>('a, button, summary')].filter((e) => {
         const r = e.getBoundingClientRect();
         const s = getComputedStyle(e);
-        return r.width > 0 && r.height > 0 && s.visibility !== 'hidden';
+        // One pixel is the skip link before it gets focus: nobody can point at it.
+        return r.width > 1 && r.height > 1 && s.visibility !== 'hidden';
       });
       // Inline exception: a link inside a sentence of running text.
       const isInline = (e: HTMLElement) => {

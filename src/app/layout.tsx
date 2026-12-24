@@ -1,37 +1,27 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Analytics } from '@vercel/analytics/next';
-import { Caveat, Manrope } from 'next/font/google';
-import { labels, site } from '../content';
-import { personJsonLd } from '../lib/jsonld';
-import { siteUrl } from '../lib/site-url';
+import { Mona_Sans } from 'next/font/google';
+import { links, site } from '../content';
+import { siteJsonLd } from '../lib/jsonld';
+import { SITE_URL } from '../lib/site-url';
 import './globals.css';
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  display: 'swap',
-  variable: '--font-manrope',
-});
-
-const caveat = Caveat({
-  subsets: ['latin'],
-  weight: '500',
-  preload: false,
-  display: 'swap',
-  variable: '--font-caveat',
-});
-
-const url = siteUrl(process.env);
+const mona = Mona_Sans({ subsets: ['latin'], axes: ['wdth'], display: 'swap', variable: '--font-mona' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(url),
+  metadataBase: new URL(SITE_URL),
   title: site.title,
   description: site.description,
-  alternates: { canonical: '/' },
+  authors: [{ name: site.name, url: SITE_URL }],
+  alternates: { canonical: '/', types: { 'text/plain': '/llms.txt' } },
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
   openGraph: {
     type: 'profile',
-    url,
+    firstName: 'Mikhail',
+    lastName: 'Kolatau',
+    username: links.github.handle,
+    url: SITE_URL,
     siteName: site.name,
     title: site.title,
     description: site.description,
@@ -40,24 +30,17 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: site.title, description: site.description },
 };
 
+export const viewport: Viewport = { themeColor: '#070d1f', colorScheme: 'dark' };
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${caveat.variable}`}>
+    <html lang="en" className={mona.variable} data-scroll-behavior="smooth">
       <body>
         <a className="skip" href="#main">
-          {labels.skip}
+          Skip to content
         </a>
-        <div className="sky" aria-hidden="true">
-          <div className="sky-track">
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-          </div>
-        </div>
-        <div className="sun" aria-hidden="true"></div>
         {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(url)).replace(/</g, '\\u003c') }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()).replace(/</g, '\\u003c') }} />
         <Analytics />
       </body>
     </html>

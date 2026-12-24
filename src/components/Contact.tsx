@@ -1,26 +1,48 @@
-import { CAL_URL, EMAIL, contact, labels, sections } from '../content';
-import { ExternalLink } from './ExternalLink';
+import { contact, EMAIL, links } from '../content';
+import type { Link } from '../content.types';
+import { CopyButton } from './CopyButton';
+import { A, Arrow } from './ui';
+
+function Way({ to, kind, value, wide }: { to: Link; kind: string; value: string; wide?: boolean }) {
+  return (
+    <A to={to} className={`way lit ${wide ? 'x6' : 'x4'}`}>
+      <span className="t">
+        {kind}
+        <Arrow />
+      </span>{' '}
+      <strong>{value}</strong>
+    </A>
+  );
+}
 
 export function Contact() {
   return (
-    <section id="contact">
-      <div className="label">
-        <h2>{sections.contact.heading}</h2>
+    <section className="end" id="contact">
+      <div className="ring">
+        <canvas aria-hidden="true" />
+        <div className="ring-in">
+          <h2>{contact.title}</h2>
+          <p>{contact.text}</p>
+          <A to={links.call} className="btn sun">
+            {links.call.label}
+            <Arrow />
+          </A>
+        </div>
       </div>
-      <div className="card contact" id="book">
-        <h3 className="ch">{contact.heading}</h3>
-        <p className="muted">{contact.text}</p>
-        <div className="cta" style={{ margin: 0 }}>
-          <ExternalLink className="btn primary" link={{ label: labels.book, href: CAL_URL, external: true }} />
+      <div className="ways">
+        <div className="way lit x6">
+          <span className="t">
+            E-mail
+            <CopyButton text={EMAIL} />
+          </span>
+          <a className="big mail" href={links.mail.href}>
+            <span>{EMAIL}</span>
+          </a>
         </div>
-        <a className="mail u" href={`mailto:${EMAIL}`}>
-          {EMAIL}
-        </a>
-        <div className="links">
-          {contact.links.map((l) => (
-            <ExternalLink className="u" link={l} key={l.href} />
-          ))}
-        </div>
+        <Way to={links.cv} kind="PDF" value={links.cv.label} wide />
+        {[links.linkedin, links.github, links.telegram].map((p) => (
+          <Way key={p.href} to={p} kind={p.label} value={p.handle} />
+        ))}
       </div>
     </section>
   );

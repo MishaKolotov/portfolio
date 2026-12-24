@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-// SHA-256 of lower-cased forbidden terms (single words and 2-3 word phrases). Only hashes live in the repo.
+// SHA-256 of lower-cased terms that the page must not contain (single words and 2-3 word phrases).
 export const BANNED_HASHES: ReadonlySet<string> = new Set([
   '0b79cf2de0ee6b8ee227d9ebfe69b91aa92b1d2509641c4b743518447dbc4c68',
   '44f3c8ab3bb645ae5c9471328dd7e1bacbd33dcca2e5865249dd005267ec4047',

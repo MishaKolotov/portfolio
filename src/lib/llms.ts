@@ -1,74 +1,103 @@
 import {
-  CAL_URL, contacts, earlier, experience, howIWork, moreProjects, outside, projects, sections, site, stack,
+  about, agents, contact, experience, facts, gigawork, links, projects, projectsIntro, site, smallProjects, stack, UPDATED,
 } from '../content';
-import type { Role } from '../content';
+import type { Link, Role } from '../content.types';
+import { formatSpan } from './months';
+import { SITE_URL } from './site-url';
 
-const plain = (s: string): string => s.replace(/\*\*/g, '');
-const orgName = (o: Role['org']): string => (typeof o === 'string' ? o : o.label);
+const list = (items: readonly string[] = []): string[] => items.map((t) => `- ${t}`);
+const address = (l: Link): string => `- ${l.label}: ${l.href}`;
 
-function role(r: Role, h = '###'): string[] {
-  const org = orgName(r.org) + (r.orgAlso ? ` (${r.orgAlso.label})` : '');
+function role(r: Role): string[] {
+  const org = typeof r.org === 'string' ? r.org : r.org.label;
   return [
-    `${h} ${org} · ${r.title}`,
-    r.dates,
+    `### ${org}${r.product ? ` (${r.product.label})` : ''} · ${r.title}`,
+    [`${r.dates ?? formatSpan(r.from, r.to)}.`, r.note].filter(Boolean).join(' '),
     '',
-    r.context,
-    ...r.bullets.map((b) => `- ${plain(b)}`),
-    ...(r.more ?? []).map((b) => `- ${plain(b)}`),
-    `Stack: ${r.chips.join(', ')}`,
+    r.say,
+    ...list(r.bullets),
+    ...list(r.more),
+    `Stack: ${r.tags.join(', ')}`,
     '',
   ];
 }
 
+/** The page as plain text, for language models: public/llms.txt. */
 export function buildLlmsTxt(): string {
-  const out: string[] = [
+  return [
     `# ${site.name}`,
     '',
-    `> ${site.eyebrow[0]} (${site.eyebrow[1]})`,
+    `> ${site.description}`,
+    '',
+    `The same words as on ${SITE_URL}, as plain text. Last changed on ${UPDATED}.`,
+    '',
+    `${site.role}. ${site.place}.`,
     '',
     site.headline.join(' '),
     '',
-    site.lead.join(' '),
+    site.lead,
     '',
-    site.status,
+    `${site.open.join(' ')}.`,
     site.terms,
+    '',
+    ...facts.map((f) => `- ${f.title}: ${f.text}`),
     '',
     '## Contact',
     '',
-    `- Book a call: ${CAL_URL}`,
-    ...contacts.map((c) => (c.href.startsWith('mailto:') ? `- Email: ${c.label}` : `- ${c.label}: ${c.href}`)),
+    `- Book a call: ${links.call.href}`,
+    `- E-mail: ${links.mail.label}`,
+    ...[links.linkedin, links.github, links.telegram].map(address),
+    `- CV: ${SITE_URL}${links.cv.href}`,
     '',
-    `## ${sections.experience.heading}`,
+    contact.text,
     '',
-  ];
-  for (const job of experience) {
-    if ('roles' in job) {
-      out.push(`### ${job.heading}`, job.dates, '');
-      for (const r of job.roles) out.push(...role(r, '####'));
-    } else out.push(...role(job));
-  }
-  out.push(`### ${earlier.summary}`, earlier.context, `Stack: ${earlier.chips.join(', ')}`, '');
-  out.push(`## ${sections.projects.heading}`, '', sections.projects.sub ?? '', '');
-  for (const p of projects) {
-    out.push(`### ${p.name.label} · ${p.status}`, p.summary);
-    for (const s of p.stats ?? []) out.push(`- ${s.label}: ${s.text}`);
-    if (p.story) out.push(`- ${plain(p.story.lead)} ${p.story.text}`);
-    for (const b of [...(p.bullets ?? []), ...(p.more ?? [])]) out.push(`- ${plain(b)}`);
-    out.push(`Stack: ${p.chips.join(', ')}`);
-    for (const l of p.links ?? []) out.push(`${l.label}: ${l.href}`);
-    out.push('');
-  }
-  out.push(`### ${sections.projects.moreHeading}`, '');
-  for (const m of moreProjects) {
-    out.push(`- ${typeof m.name === 'string' ? m.name : m.name.label} (${m.status}): ${m.text}`);
-  }
-  out.push('', `## ${sections.stack.heading}`, '');
-  for (const g of stack) {
-    out.push(`- ${g.name}: ${[...g.core, ...(g.more ?? [])].join(', ')}`);
-    if (g.note) out.push(`  ${g.note}`);
-  }
-  out.push('', `## ${sections.howIWork.heading}`, '', howIWork.intro, '');
-  for (const r of howIWork.rules) out.push(`- ${r.title}: ${r.text}`);
-  out.push('', `## ${sections.outside.heading}`, '', outside.text.replace('{studio}', outside.studio.label), outside.line, '');
-  return out.join('\n');
+    '## Experience',
+    '',
+    ...experience.flatMap(role),
+    '## Projects',
+    '',
+    projectsIntro,
+    '',
+    `### ${gigawork.name.label} · ${gigawork.state}`,
+    gigawork.say,
+    gigawork.text,
+    `${gigawork.waste.text}.`,
+    ...gigawork.path.map((s) => `- ${s.title}: ${s.text}`),
+    ...list(gigawork.more),
+    `- ${gigawork.scorer.text}`,
+    `- ${gigawork.plus.figure} ${gigawork.plus.text}.`,
+    `Stack: ${gigawork.tags.join(', ')}`,
+    `${gigawork.go.label}: ${gigawork.go.href}`,
+    '',
+    ...projects.flatMap((p) => [
+      `### ${p.name.label} · ${p.state}`,
+      p.text,
+      ...list(p.bullets),
+      ...list(p.more),
+      ...(p.note ? [p.note] : []),
+      `Stack: ${p.tags.join(', ')}`,
+      `${p.go.label}: ${p.go.href}`,
+      '',
+    ]),
+    '### More projects',
+    '',
+    ...smallProjects.map((p) => `- ${p.name} (${p.state}): ${p.text}${p.href ? ` ${p.href}` : ''}`),
+    '',
+    '## Skills and stack',
+    '',
+    ...stack.flatMap((g) => [`- ${g.name}: ${[...g.main.map((s) => s.name), ...(g.more ?? [])].join(', ')}`, ...(g.note ? [`  ${g.note}`] : [])]),
+    '',
+    `## ${agents.title}`,
+    '',
+    agents.text,
+    '',
+    ...agents.rules.map((r) => `- ${r.title}: ${r.text}`),
+    '',
+    `## ${about.title}`,
+    '',
+    ...about.story.map((t) => t.replace('{studio}', `${links.studio.label} (${links.studio.href})`)),
+    '',
+    ...about.cells.map((c) => `- ${c.term}: ${c.text}`),
+    '',
+  ].join('\n').replaceAll('\u00a0', ' ');
 }
